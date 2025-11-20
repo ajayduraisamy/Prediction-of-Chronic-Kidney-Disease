@@ -1,0 +1,343 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div id="dashboard" class="tab-content active">
+        
+        <div class="headeer">
+            <h1>Chronic Kidney Disease Prediction</h1>
+            <p>Enter patient details to predict the likelihood of Chronic Kidney Disease</p>
+        </div>
+        
+        <div class="form-container">
+            <form method="POST">
+                {% if result %}
+                <div class="result-box">{{ result }}</div>
+                {% endif %}
+        
+                <h3 class="section-title">Patient Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Age (years)</label>
+                        <input type="number" name="age" step="any" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label>Blood Pressure (mm/hg)</label>
+                        <input type="number" name="bp" step="any" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label>Hypertension</label>
+                        <select name="htn" required>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+                </div>
+        
+                <h3 class="section-title">Urine Analysis</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Specific Gravity</label>
+                        <input type="number" name="sg" step="any" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label>Albumin Level</label>
+                        <input type="number" name="al" step="any" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label>Sugar Level</label>
+                        <input type="number" name="su" step="any" required>
+                    </div>
+                </div>
+        
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Red Blood Cells</label>
+                        <select name="rbc" required>
+                            <option value="normal">Normal</option>
+                            <option value="abnormal">Abnormal</option>
+                        </select>
+                    </div>
+        
+                    <div class="form-group">
+                        <label>Pus Cells</label>
+                        <select name="pc" required>
+                            <option value="normal">Normal</option>
+                            <option value="abnormal">Abnormal</option>
+                        </select>
+                    </div>
+        
+                    <div class="form-group">
+                        <label>Pus Cell Clumps</label>
+                        <select name="pcc" required>
+                            <option value="present">Present</option>
+                            <option value="notpresent">Not Present</option>
+                        </select>
+                    </div>
+                </div>
+        
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Bacteria</label>
+                        <select name="ba" required>
+                            <option value="present">Present</option>
+                            <option value="notpresent">Not Present</option>
+                        </select>
+                    </div>
+                </div>
+        
+                <h3 class="section-title">Blood Tests</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Blood Glucose Random (mg/dl)</label>
+                        <input type="number" name="bgr" step="any" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label>Blood Urea (mg/dl)</label>
+                        <input type="number" name="bu" step="any" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label>Serum Creatinine (mg/dl)</label>
+                        <input type="number" name="sc" step="any" required>
+                    </div>
+                </div>
+        
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Sodium (mEq/L)</label>
+                        <input type="number" name="sod" step="any" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label>Potassium (mEq/L)</label>
+                        <input type="number" name="pot" step="any" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label>Hemoglobin (g/dl)</label>
+                        <input type="number" name="hemo" step="any" required>
+                    </div>
+                </div>
+        
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>PCV (%)</label>
+                        <input type="number" name="pcv" step="any" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label>WBC Count (/cumm)</label>
+                        <input type="number" name="wc" step="any" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label>RBC Count (million/cmm)</label>
+                        <input type="number" name="rc" step="any" required>
+                    </div>
+                </div>
+        
+                <h3 class="section-title">Medical History & Symptoms</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Diabetes Mellitus</label>
+                        <select name="dm" required>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+        
+                    <div class="form-group">
+                        <label>Coronary Artery Disease</label>
+                        <select name="cad" required>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+        
+                    <div class="form-group">
+                        <label>Appetite</label>
+                        <select name="appet" required>
+                            <option value="good">Good</option>
+                            <option value="poor">Poor</option>
+                        </select>
+                    </div>
+                </div>
+        
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Pedal Edema</label>
+                        <select name="pe" required>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+        
+                    <div class="form-group">
+                        <label>Anemia</label>
+                        <select name="ane" required>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+                </div>
+        
+                <button type="submit">🔍 Predict CKD</button>
+            </form>
+        </div>
+        
+    </div>
+<style>
+    
+    
+
+html[data-bs-theme="dark"] .headeer {
+    background: linear-gradient(to right, #0b172e, #000814);
+    color: #fff;
+}
+
+html[data-bs-theme="dark"] .form-container {
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+html[data-bs-theme="dark"] .form-group label {
+    color: #e2e8f0;
+}
+
+html[data-bs-theme="dark"] input,
+html[data-bs-theme="dark"] select {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+}
+
+html[data-bs-theme="dark"] input:focus,
+html[data-bs-theme="dark"] select:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+
+html[data-bs-theme="dark"] .section-title {
+    color: #38bdf8;
+    border-color: #334155;
+}
+
+html[data-bs-theme="dark"] .result-box {
+    background: #1e3a8a;
+    border-left: 5px solid #38bdf8;
+    color: #e2e8f0;
+}
+
+html[data-bs-theme="dark"] button {
+    background: linear-gradient(to right, #1e40af, #0c4a6e);
+}
+    .headeer {
+        background: linear-gradient(to right, #4b6cb7, #182848);
+        color: white;
+        padding: 25px;
+        text-align: center;
+    }
+
+    .headeer h1 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .headeer p {
+        font-size: 16px;
+        opacity: 0.9;
+    }
+
+    .form-container {
+        padding: 30px;
+    }
+
+    .result-box {
+        background-color: #e8f4fd;
+        border-left: 5px solid #2196F3;
+        padding: 15px;
+        margin-bottom: 25px;
+        border-radius: 5px;
+        font-weight: 600;
+        color: #0d47a1;
+    }
+
+    .form-row {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0 -15px;
+    }
+
+    .form-group {
+        flex: 1 0 300px;
+        padding: 0 15px;
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    input,
+    select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: all 0.3s;
+    }
+
+    input:focus,
+    select:focus {
+        outline: none;
+        border-color: #4b6cb7;
+        box-shadow: 0 0 0 3px rgba(75, 108, 183, 0.2);
+    }
+
+    button {
+        background: linear-gradient(to right, #4b6cb7, #182848);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: block;
+        margin: 30px auto 0;
+        width: 250px;
+    }
+
+    button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .section-title {
+        font-size: 20px;
+        margin: 25px 0 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #eee;
+        color: #182848;
+    }
+
+    @media (max-width: 768px) {
+        .form-group {
+            flex: 1 0 100%;
+        }
+
+        .header h1 {
+            font-size: 24px;
+        }
+    }
+</style>
+{% endblock %}
